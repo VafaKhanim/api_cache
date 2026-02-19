@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Weather API - Cache Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Root",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/" }
+    },
+    {
+      "name": "2 - Mövcud şəhərlər",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/cities" }
+    },
+    {
+      "name": "3 - Bakı havası (ilk dəfə - RUNNING)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/baku" }
+    },
+    {
+      "name": "4 - Bakı havası (ikinci dəfə - CACHE HIT)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/baku" }
+    },
+    {
+      "name": "5 - London havası (RUNNING)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/london" }
+    },
+    {
+      "name": "6 - London havası (CACHE HIT)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/london" }
+    },
+    {
+      "name": "7 - Bakı proqnozu (RUNNING)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/baku/forecast" }
+    },
+    {
+      "name": "8 - Bakı proqnozu (CACHE HIT)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/baku/forecast" }
+    },
+    {
+      "name": "9 - Tokyo havası",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/tokyo" }
+    },
+    {
+      "name": "10 - New York proqnozu",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/new%20york/forecast" }
+    },
+    {
+      "name": "11 - Olmayan şəhər (404)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/mars" }
+    },
+    {
+      "name": "12 - Bütün cache-i sil",
+      "request": { "method": "DELETE", "url": "http://127.0.0.1:8000/cache" }
+    },
+    {
+      "name": "13 - Cache silindikdən sonra Bakı (RUNNING olacaq)",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/weather/baku" }
+    }
+  ]
+}
